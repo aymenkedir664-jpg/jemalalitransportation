@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEMAL ALI TRANSPORTATION</title>
+<style>
+:root{--navy:#082e61;--blue:#0872df;--bg:#eaf2fc;--ink:#17233b;--border:#c9d9ed;--green:#15933f;--orange:#ed7b00;--purple:#6717b7;--red:#e4242b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.top{min-height:175px;background:linear-gradient(110deg,#dcecff,#fff 48%,#b8d8ff);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:5px solid #163d70;padding:12px 16px}
+.brand{text-align:center;z-index:1}
+.brand h1{font-size:clamp(30px,5vw,65px);margin:0;font-weight:900;letter-spacing:2px;color:#0b3470}
+.brand h2{font-size:clamp(22px,3.5vw,43px);margin:0;color:#db202c;font-weight:900}
+.brand p{margin:6px 0;font:italic bold 20px Georgia;color:#122b55}
+.truckart{position:absolute;left:1%;bottom:0;font-size:75px;user-select:none}
+.roadart{position:absolute;right:2%;font-size:70px;user-select:none}
+.userbox{position:absolute;right:14px;top:12px;background:#0b3470;color:#fff;padding:10px 12px;border-radius:10px;z-index:2;text-align:right;box-shadow:0 3px 10px rgba(0,0,0,0.18)}
+.layout{display:flex;min-height:calc(100vh - 215px)}
+.sidebar{width:245px;background:#092c59;color:#fff;flex-shrink:0;padding-top:6px}
+.navbtn{display:flex;align-items:center;width:100%;padding:14px 16px;border:0;border-bottom:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;text-align:left;font-size:15px;font-weight:600;cursor:pointer}
+.navbtn:hover,.navbtn.active{background:#0872df}
+.navbtn.newtrip-tab{background:#0d4991;border-left:4px solid #38bdf8}
+.navbtn.newtrip-tab:hover,.navbtn.newtrip-tab.active{background:#0872df;border-left-color:#fff}
+.navbtn span{display:inline-block;width:28px;flex-shrink:0}
+.main{flex:1;padding:18px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.cards-4{grid-template-columns:repeat(4,minmax(140px,1fr))}
+.card{border-radius:14px;padding:15px;color:#fff;display:flex;align-items:center;gap:10px;min-height:90px;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.card .icon{font-size:35px;flex-shrink:0}
+.card .label{font-size:14px;min-width:0}
+.card strong{font-size:21px;display:block;margin-top:4px;word-break:break-word}
+.c1{background:#0968c6}.c2{background:#16883c}.c3{background:#086b28}.c4{background:#ed7b00}.c5{background:#6717b7}
+.panel{background:#fff;border:1px solid #b8d1ef;border-radius:13px;margin-bottom:17px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.panelhead{background:#0b4d9f;color:#fff;padding:12px 16px;font-size:19px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.formgrid{padding:16px;display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:13px;align-items:end}
+.field label{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin:0 0 6px;font-size:14px;gap:4px}
+.field input,.field select,.field textarea{width:100%;min-height:42px;padding:9px 10px;border:1px solid #c4cbd5;border-radius:6px;font-size:15px;background:#fff;color:#17233b;font-family:inherit}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#0872df;box-shadow:0 0 0 3px rgba(8,114,223,0.14)}
+.field input[readonly]{background:#eaf3ff;font-weight:bold;color:#063e82;border-color:#93c5fd}
+.field input.bal-field[readonly]{background:#e6f9ed;color:#167239;border-color:#86efac}
+.field input[type="date"]{color-scheme:light;cursor:pointer}
+.calc-row{display:flex;gap:6px;align-items:stretch}
+.calc-row select.op-select{width:118px;flex-shrink:0;font-weight:bold;background:#f0f7ff;border-color:#93c5fd;color:#0b3470;padding:8px 6px}
+.autotag{font-weight:normal;font-size:12px;color:#0872df;display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+.autotag input{width:auto;min-height:auto;margin:0;cursor:pointer}
+.buttons{grid-column:1/-1;display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:4px}
+.btn{padding:10px 16px;border:0;border-radius:7px;color:#fff;font-weight:bold;cursor:pointer;font-size:15px}
+.save{background:#15933f}.clear{background:#0872df}.backbtn{background:#334155}
+.tablewrap{overflow:auto;padding:0 3px 10px}
+table{width:100%;border-collapse:collapse;min-width:1280px;font-size:14px}
+th{background:#0b4d9f;color:#fff;padding:9px 7px;white-space:nowrap}
+td{border:1px solid #d5dfeb;padding:7px;text-align:center;white-space:nowrap}
+tbody tr:nth-child(even){background:#f2f7fd}
+.smallbtn{border:0;border-radius:5px;padding:6px 9px;cursor:pointer;margin:0 2px;font-weight:bold;font-size:13px}
+.edit{background:#0872df;color:#fff}.del{background:#e4242b;color:#fff}.openbtn{background:#15933f;color:#fff}
+.view{display:none}.view.active{display:block}
+.footer{background:#072d61;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.reportbox{padding:18px;line-height:1.6}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#062855,#0872df);padding:16px}
+.loginbox{width:min(410px,92vw);background:#fff;padding:26px;border-radius:15px;box-shadow:0 10px 35px rgba(0,0,0,0.22)}
+.loginbox h1{color:#0b3470;text-align:center;margin-top:0}
+.loginbox input,.loginbox select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd6e5;border-radius:7px;font-size:16px;background:#fff;color:#17233b}
+.loginbox button{width:100%;padding:12px;background:#0872df;border:0;color:#fff;border-radius:7px;font-size:17px;cursor:pointer;font-weight:bold}
+.notice{color:#b21b1b;text-align:center;min-height:20px;margin-top:6px;font-weight:bold}
+.searchbar{padding:7px 10px;border-radius:6px;border:1px solid #93c5fd;font-size:14px;min-width:220px;color:#17233b;background:#fff}
+
+/* 33 DRIVERS DIRECTORY GRID */
+.drivers-toolbar{padding:14px 16px;background:#f4f8ff;border-bottom:1px solid #d4e3f5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.drivers-grid{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.driver-tile{background:#f9fbff;border:1px solid #c5daf3;border-radius:11px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;cursor:pointer;transition:border-color 0.15s ease,transform 0.12s ease,box-shadow 0.15s ease}
+.driver-tile:hover{border-color:#0872df;transform:translateY(-2px);box-shadow:0 4px 12px rgba(8,114,223,0.12)}
+.driver-tile-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.driver-num{background:#0b3470;color:#fff;font-size:12px;font-weight:bold;padding:3px 8px;border-radius:999px}
+.driver-plate-pill{background:#e2efff;color:#08428c;font-size:12px;font-weight:bold;padding:3px 8px;border-radius:6px}
+.driver-tile-name{font-size:16px;font-weight:800;color:#0b2d5c}
+.driver-tile-meta{font-size:12px;color:#4e607c;display:flex;flex-wrap:wrap;gap:8px}
+
+/* INSIDE DRIVER WORKSPACE */
+.driver-workspace{padding:16px;background:#f3f8ff}
+.workspace-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid #c5daf3;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.workspace-title{font-size:19px;font-weight:900;color:#082e61}
+.workspace-sub{font-size:13px;color:#4e607c;margin-top:3px}
+.tiktok-plus-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plus-upload-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0872df,#0b3470);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(8,114,223,0.28)}
+.plus-upload-btn:hover{filter:brightness(1.06)}
+.plus-badge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#0872df;font-size:20px;font-weight:900;line-height:1}
+
+.composer-card{background:#fff;border:2px solid #93c5fd;border-radius:12px;padding:16px;margin-bottom:14px}
+.composer-title{font-size:16px;font-weight:800;color:#0b3470;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+
+.well-subgrid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px;margin-top:14px}
+.subpanel{background:#fff;border:1px solid #c5daf3;border-radius:11px;padding:14px}
+.subpanel h3{margin:0 0 10px;font-size:16px;color:#0b3470;display:flex;align-items:center;gap:6px}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:10px}
+.pdf-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.pdf-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #d5e3f5;border-radius:8px;background:#f8fbff;font-size:13px}
+.pdf-link{color:#0872df;font-weight:bold;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font-size:13px}
+.pdf-link:hover{text-decoration:underline}
+
+.records-stack{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px;margin-top:14px}
+.entry-card{border:1px solid #d5e3f5;border-radius:10px;padding:12px;background:#f9fbff;margin-bottom:10px}
+.entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#082e61;margin-bottom:6px}
+.entry-meta{font-size:13px;color:#334155;line-height:1.5}
+.empty-note{padding:16px;text-align:center;color:#5a6b85;font-size:14px}
+
+@media(max-width:1100px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .formgrid{grid-template-columns:repeat(3,1fr)}
+  .well-subgrid,.records-stack{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .top{min-height:145px}
+  .truckart,.roadart{font-size:38px}
+  .brand p{font-size:14px}
+  .userbox{font-size:12px;right:5px;top:5px;padding:6px}
+  .layout{display:block}
+  .sidebar{width:100%;display:flex;overflow-x:auto}
+  .navbtn{min-width:max-content;padding:11px 13px}
+  .main{padding:9px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:7px}
+  .card{min-height:72px;padding:8px}
+  .card .icon{font-size:26px}
+  .card .label{font-size:12px}
+  .card strong{font-size:17px}
+  .formgrid{grid-template-columns:1fr 1fr;padding:11px}
+  .mini-grid{grid-template-columns:1fr}
+  .panelhead{font-size:17px}
+  .footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login">
+  <div class="loginbox">
+    <h1>🚛 JEMAL ALI<br>TRANSPORTATION</h1>
+    <input id="loginPin" type="text" placeholder="Search" autocomplete="off" oninput="onLoginPinInput()">
+    <div id="driverSelectWrap" style="display:none">
+      <select id="loginDriverSelect"></select>
+    </div>
+    <button id="loginBtn" type="button" onclick="window.jatLogin()">Search</button>
+    <div id="loginMsg" class="notice"></div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+  <header class="top">
+    <div class="truckart">🚛</div>
+    <div class="brand">
+      <h1>JEMAL ALI</h1>
+      <h2>TRANSPORTATION</h2>
+      <p>Safe Journey... Prosperous Business...</p>
+    </div>
+    <div class="roadart">🌍 🛣️</div>
+    <div class="userbox">
+      👤 <span id="welcomeName">Admin</span><br>
+      <button id="logoutBtn" type="button" style="margin-top:7px;background:#e21d24;color:#fff;border:0;padding:7px 13px;border-radius:6px;cursor:pointer;font-weight:bold" onclick="window.jatLogout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+
+      <!-- 33 DRIVERS DIRECTORY & INDIVIDUAL DRIVER WORKSPACE -->
+      <section id="newTripDrivers" class="view">
+        <div class="panel">
+          <div class="panelhead">
+            <span>🚚 33 Drivers — Click Any Driver to Enter Inside</span>
+            <span style="font-size:14px;font-weight:normal">Each driver opens their own workspace with "+" upload, FDC, Contracts, Wheels, Representative &amp; PDFs</span>
+          </div>
+
+          <!-- DIRECTORY LIST VIEW (33 DRIVERS) -->
+          <div id="driversDirectoryView">
+            <div class="drivers-toolbar">
+              <div><b>33 Drivers Directory</b> — Click a driver card to open their inside page.</div>
+              <input id="driverDirectorySearch" class="searchbar" placeholder="Search driver #1..#33 or plate..." oninput="renderDriverCards()">
+            </div>
+            <div id="driversDirectoryGrid" class="drivers-grid"></div>
+          </div>
+
+          <!-- INSIDE SELECTED DRIVER WORKSPACE -->
+          <div id="driverWorkspaceView" class="driver-workspace" style="display:none">
+            <div class="workspace-top">
+              <div>
+                <div class="workspace-title" id="wsHeaderTitle">Driver #1 — Driver 01</div>
+                <div class="workspace-sub" id="wsHeaderSub">Plate: — · Wheels &amp; Representative Workspace</div>
+              </div>
+              <div class="tiktok-plus-bar">
+                <button type="button" class="plus-upload-btn" onclick="openDriverUploadComposer()">
+                  <span class="plus-badge">+</span>
+                  <span>Upload FDC / Contracts / PDF</span>
+                </button>
+                <button type="button" class="btn backbtn" onclick="backTo33Drivers()">← Back to 33 Drivers</button>
+              </div>
+            </div>
+
+            <!-- "+" UPLOAD COMPOSER (FDC, CONTRACTS & PDF) -->
+            <div id="driverUploadComposer" class="composer-card">
+              <div class="composer-title">
+                <span>➕ Add New Record Inside This Driver (FDC / Contracts / PDF)</span>
+                <span style="font-size:12px;color:#4e607c;font-weight:normal">Choose × Multiply, + Plus, − Minus, or ÷ Divide for Amount</span>
+              </div>
+
+              <form id="driverInsideForm" class="formgrid" style="padding:0">
+                <input type="hidden" id="wsEditFdcId">
+                <div class="field">
+                  <label>Driver (1 - 33)</label>
+                  <select id="wsDriverSelect" onchange="switchWorkspaceDriver(this.value)"></select>
+                </div>
+                <div class="field">
+                  <label>Track Plate No</label>
+                  <input id="wsPlate" list="vehiclePlateList" required placeholder="e.g. 3-49939/17159">
+                </div>
+                <div class="field">
+                  <label>FDC NO</label>
+                  <input id="wsFdc" type="text" required placeholder="e.g. 78236">
+                </div>
+                <div class="field">
+                  <label>Fr No</label>
+                  <input id="wsFrNo" required placeholder="e.g. 0204">
+                </div>
+
+                <div class="field">
+                  <label>Departure</label>
+                  <input id="wsFrom" required value="A/A">
+                </div>
+                <div class="field">
+                  <label>Destination</label>
+                  <input id="wsTo" required placeholder="e.g. Djibouti - Bahrdar">
+                </div>
+                <div class="field">
+                  <label>Customer Name</label>
+                  <input id="wsCustomer" required value="Jemal Ali">
+                </div>
+                <div class="field">
+                  <label>Item</label>
+                  <input id="wsItem" required placeholder="e.g. AGO">
+                </div>
+
+                <div class="field">
+                  <label>Dispatched Date</label>
+                  <input id="wsDate" type="date" required>
+                </div>
+                <div class="field">
+                  <label>Qty/L/PCS (Value 1)</label>
+                  <input id="wsQty" type="number" step="any" required value="0" oninput="wsCalc()">
+                </div>
+                <div class="field">
+                  <label>Tariff / Value 2 (ETB)</label>
+                  <input id="wsTariff" type="number" step="any" inputmode="decimal" required value="0" oninput="wsCalc()">
+                </div>
+                <div class="field">
+                  <label>
+                    <span>Total Payment (ETB)</span>
+                    <span class="autotag"><input type="checkbox" id="wsAutoAmount" checked onchange="toggleWsAuto()"> Auto</span>
+                  </label>
+                  <div class="calc-row">
+                    <select id="wsCalcOp" class="op-select" onchange="wsCalc()" title="Calculation Operation">
+                      <option value="mul">× Multiply</option>
+                      <option value="add">+ Plus</option>
+                      <option value="sub">− Minus</option>
+                      <option value="div">÷ Divide</option>
+                    </select>
+                    <input id="wsAmountInput" type="number" step="any" value="0" readonly oninput="wsCalc()">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Payment Method</label>
+                  <select id="wsPayment">
+                    <option>Cash</option>
+                    <option>Bank</option>
+                    <option>Credit</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Expense (ETB)</label>
+                  <input id="wsExpense" type="number" min="0" step="any" value="0" oninput="wsCalc()">
+                </div>
+                <div class="field">
+                  <label>
+                    <span>Balance (ETB)</span>
+                    <span class="autotag"><input type="checkbox" id="wsAutoBalance" checked onchange="toggleWsAuto()"> Auto</span>
+                  </label>
+                  <input id="wsBalanceInput" class="bal-field" type="number" step="any" value="0" readonly>
+                </div>
+                <div class="field">
+                  <label>Remark</label>
+                  <input id="wsRemark" placeholder="Optional note / remark">
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                  <label>Contract Note</label>
+                  <textarea id="wsContractNote" placeholder="Enter contract details or notes here..."></textarea>
+                </div>
+
+                <div class="buttons">
+                  <button type="submit" class="btn save">💾 Save FDC &amp; Contract</button>
+                  <button type="button" class="btn clear" onclick="clearWorkspaceForm()">↻ Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- WHEELS, REPRESENTATIVE & PDF UPLOAD -->
+            <div class="well-subgrid">
+              <div class="subpanel">
+                <h3>🛞 Wheels &amp; Representative</h3>
+                <div class="mini-grid">
+                  <div class="field">
+                    <label>Wheels Count / Type</label>
+                    <input id="dMetaWheels" placeholder="e.g. 12 Wheels">
+                  </div>
+                  <div class="field">
+                    <label>Wheel Status</label>
+                    <input id="dMetaWheelStatus" placeholder="e.g. Good / Inspected">
+                  </div>
+                  <div class="field">
+                    <label>Representative Name</label>
+                    <input id="dMetaRepName" placeholder="Representative full name">
+                  </div>
+                  <div class="field">
+                    <label>Representative Phone / ID</label>
+                    <input id="dMetaRepPhone" placeholder="Phone or ID number">
+                  </div>
+                </div>
+                <div style="margin-top:10px;display:flex;justify-content:flex-end">
+                  <button type="button" class="btn save" style="padding:8px 14px;font-size:14px" onclick="saveDriverMeta()">💾 Save Wheels &amp; Representative</button>
+                </div>
+              </div>
+
+              <div class="subpanel">
+                <h3>📄 Driver PDFs &amp; Contracts PDF (Upload)</h3>
+                <div class="field">
+                  <label>Upload PDF File (Contract / FDC / Wheels / Document PDF)</label>
+                  <input id="driverPdfInput" type="file" accept="application/pdf,.pdf" multiple onchange="handleDriverPdfUpload(event)">
+                </div>
+                <div id="driverPdfList" class="pdf-list"></div>
+              </div>
+            </div>
+
+            <!-- SAVED FDC RECORDS & CONTRACTS INSIDE THIS DRIVER -->
+            <div class="records-stack">
+              <div class="subpanel">
+                <h3>🧾 Saved FDC Records (Inside Driver)</h3>
+                <div id="wsFdcList"></div>
+              </div>
+              <div class="subpanel">
+                <h3>📜 Saved Contracts (Inside Driver)</h3>
+                <div id="wsContractsList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <datalist id="vehiclePlateList"></datalist>
+      </section>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="dashboard" class="view">
+        <div class="cards">
+          <div class="card c1"><span class="icon">👤</span><div class="label">Active Drivers<strong id="driverCount">0</strong></div></div>
+          <div class="card c2"><span class="icon">🛣️</span><div class="label">Total Trips<strong id="tripCount">0</strong></div></div>
+          <div class="card c3"><span class="icon">💰</span><div class="label">Total Payment<strong id="incomeTotal">0 ETB</strong></div></div>
+          <div class="card c4"><span class="icon">👛</span><div class="label">Total Expense<strong id="expenseTotal">0 ETB</strong></div></div>
+          <div class="card c5"><span class="icon">⚖️</span><div class="label">Balance<strong id="balanceTotal">0 ETB</strong></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead">📊 All Trips Overview</div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th><th>Track Plate No</th><th>Driver Name</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Expense</th><th>Balance</th><th>Remark</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardAllRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRIVERS MANAGEMENT -->
+      <section id="drivers" class="view">
+        <div class="panel">
+          <div class="panelhead">👥 Drivers Management — 33 Drivers (Unique 4-Digit PINs)</div>
+          <p class="reportbox">All 33 drivers have their own 4-digit PIN (none uses 1122). Enter each driver's name and truck plate, or edit PINs, then click <b>Save Details</b>.</p>
+          <div class="tablewrap">
+            <table style="min-width:1050px">
+              <thead><tr><th>NO.</th><th>DRIVER NAME</th><th>USERNAME</th><th>TRUCK PLATE NUMBER</th><th>DRIVER PIN</th><th>ACTIONS</th></tr></thead>
+              <tbody id="driverRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VEHICLE REGISTRATION -->
+      <section id="vehicles" class="view">
+        <div class="panel">
+          <div class="panelhead">🚘 Vehicle Registration — Registered Trucks (<span id="vehicleCount">0</span>)</div>
+          <p class="reportbox">Register and manage truck plate numbers, vehicle type/model, capacity (L/PCS/Tons), and status, then click <b>Save Vehicle</b>.</p>
+          <div class="tablewrap">
+            <table style="min-width:1050px">
+              <thead><tr><th>NO.</th><th>TRACK PLATE NO</th><th>VEHICLE TYPE / MODEL</th><th>CAPACITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+              <tbody id="vehicleRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRIPS OVERVIEW -->
+      <section id="trips" class="view">
+        <div class="panel">
+          <div class="panelhead">🚚 All Trips</div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>No</th><th>Track Plate No</th><th>Driver Name</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Expense</th><th>Balance</th><th>Remark</th></tr></thead>
+              <tbody id="tripsPageRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="history" class="view">
+        <div class="panel">
+          <div class="panelhead">📋 Trip History</div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>No</th><th>Track Plate No</th><th>Driver Name</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Expense</th><th>Balance</th><th>Remark</th></tr></thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS & SETTINGS -->
+      <section id="income" class="view"><div class="panel"><div class="panelhead">💰 Income Report</div><div class="reportbox" id="incomeReport"></div></div></section>
+      <section id="expense" class="view"><div class="panel"><div class="panelhead">💵 Expense Report</div><div class="reportbox" id="expenseReport"></div></div></section>
+      <section id="balance" class="view"><div class="panel"><div class="panelhead">⚖️ Balance Report</div><div class="reportbox" id="balanceReport"></div></div></section>
+      <section id="settings" class="view">
+        <div class="panel">
+          <div class="panelhead">⚙️ Settings / Export</div>
+          <div class="reportbox">
+            <p>Download your trip records as an Excel-compatible CSV spreadsheet file.</p>
+            <button type="button" class="btn clear" onclick="exportCSV()">⬇ Export Trip Data (CSV)</button>
+            <p><b>Admin username:</b> Jemal Ali</p>
+            <p><b>Total Drivers:</b> 33 (Unique 4-digit PINs, excluding 1122)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRIVER PORTAL -->
+      <section id="driverHome" class="view">
+        <div class="cards cards-4">
+          <div class="card c1"><span class="icon">👤</span><div class="label">My Trips<strong id="myTripCount">0</strong></div></div>
+          <div class="card c2"><span class="icon">💰</span><div class="label">My Total Payment<strong id="myAmount">0 ETB</strong></div></div>
+          <div class="card c4"><span class="icon">⛽</span><div class="label">My Expenses<strong id="myExpense">0 ETB</strong></div></div>
+          <div class="card c5"><span class="icon">⚖️</span><div class="label">My Balance<strong id="myBalance">0 ETB</strong></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead">➕ Add My Trip</div>
+          <form id="driverTripForm" class="formgrid">
+            <div class="field"><label>Track Plate No</label><input id="dPlate" list="vehiclePlateList" required placeholder="e.g. 3-49939/17159"></div>
+            <div class="field"><label>Departure</label><input id="dFrom" required value="A/A"></div>
+            <div class="field"><label>Destination</label><input id="dTo" required placeholder="Destination"></div>
+            <div class="field"><label>Customer Name</label><input id="dCustomer" required value="Jemal Ali"></div>
+            <div class="field"><label>Fr No</label><input id="dFrNo" required placeholder="e.g. 0204"></div>
+            <div class="field"><label>FDC NO</label><input id="dFdc" type="text" required placeholder="e.g. 78236"></div>
+            <div class="field"><label>Item</label><input id="dItem" required placeholder="e.g. AGO"></div>
+            <div class="field"><label>Dispatched Date</label><input id="dDate" type="date" required></div>
+            <div class="field"><label>Qty/L/PCS (Value 1)</label><input id="dQty" type="number" step="any" required value="0" oninput="driverCalc()"></div>
+            <div class="field"><label>Tariff / Value 2 (ETB)</label><input id="dTariff" type="number" step="any" inputmode="decimal" required value="0" oninput="driverCalc()"></div>
+            <div class="field">
+              <label><span>Total Payment (ETB)</span><span class="autotag"><input type="checkbox" id="dAutoAmount" checked onchange="toggleDriverAuto()"> Auto</span></label>
+              <div class="calc-row">
+                <select id="dCalcOp" class="op-select" onchange="driverCalc()">
+                  <option value="mul">× Multiply</option>
+                  <option value="add">+ Plus</option>
+                  <option value="sub">− Minus</option>
+                  <option value="div">÷ Divide</option>
+                </select>
+                <input id="dAmountInput" type="number" step="any" value="0" readonly oninput="driverCalc()">
+              </div>
+            </div>
+            <div class="field"><label>Payment Method</label><select id="dPayment"><option>Cash</option><option>Bank</option><option>Credit</option><option>Other</option></select></div>
+            <div class="field"><label>Expense (ETB)</label><input id="dExpense" type="number" min="0" step="any" value="0" oninput="driverCalc()"></div>
+            <div class="field">
+              <label><span>Balance (ETB)</span><span class="autotag"><input type="checkbox" id="dAutoBalance" checked onchange="toggleDriverAuto()"> Auto</span></label>
+              <input id="dBalanceInput" class="bal-field" type="number" step="any" value="0" readonly>
+            </div>
+            <div class="field" style="grid-column:span 2"><label>Remark</label><input id="dRemark" placeholder="Optional note / remark"></div>
+            <div class="buttons">
+              <button type="submit" class="btn save">💾 Submit Trip</button>
+              <button type="button" class="btn clear" onclick="clearDriverTrip()">↻ Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead">My Trip Records</div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>No</th><th>Track Plate No</th><th>Departure</th><th>Destination</th><th>Customer Name</th><th>Fr No</th><th>FDC NO</th><th>Item</th><th>Dispatched Date</th><th>Qty/L/PCS</th><th>Unit Price/Tariff</th><th>Total Payment</th><th>Payment</th><th>Expense</th><th>Balance</th><th>Remark</th></tr></thead>
+              <tbody id="driverTripsRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <footer class="footer">
+    <span>© 2026 JEMAL ALI TRANSPORTATION. All Rights Reserved.</span>
+    <span>Together for a Better Transportation Service... 🚛</span>
+  </footer>
+</div>
+
+<script>
+var DRIVER_COUNT = 33;
+var DRIVER_PINS = [
+  "3101", "3102", "3103", "3104", "3105", "3106", "3107", "3108", "3109", "3110", "3111",
+  "3112", "3113", "3114", "3115", "3116", "3117", "3118", "3119", "3120", "3121", "3122",
+  "3123", "3124", "3125", "3126", "3127", "3128", "3129", "3130", "3131", "3132", "3133"
+];
+var activeDriverIndex = 0;
+var isInsideDriverWorkspace = false;
+
+function getDefaultDriverPin(idx) {
+  return DRIVER_PINS[idx] || String(4100 + idx);
+}
+
+function getDriverDisplayName(drivers, idx) {
+  var d = drivers[idx] || {};
+  var raw = String(d.name || "").trim();
+  return raw || ("Driver " + String(idx + 1).padStart(2, "0"));
+}
+
+function getDriverKey(idx) {
+  return "driver_" + String(idx + 1).padStart(2, "0");
+}
+
+function ensureDrivers(drivers) {
+  var list = Array.isArray(drivers) ? drivers.slice(0, DRIVER_COUNT) : [];
+  for (var i = 0; i < DRIVER_COUNT; i++) {
+    var existing = list[i] || {};
+    var num = String(i + 1).padStart(2, "0");
+    var fallbackPin = getDefaultDriverPin(i);
+    var pinVal = String(existing.pin || "").trim();
+    if (!pinVal || pinVal === "1122" || pinVal === "2468") {
+      pinVal = fallbackPin;
+    }
+    list[i] = {
+      name: String(existing.name || "").trim(),
+      username: String(existing.username || ("driver" + num)).trim(),
+      plate: String(existing.plate || "").trim(),
+      pin: pinVal
+    };
+  }
+  return list;
+}
+
+function getMatchingDriversForPin(pin) {
+  var drivers = ensureDrivers(loadDrivers());
+  var matches = [];
+  for (var i = 0; i < drivers.length; i++) {
+    if (String(drivers[i].pin || "").trim() === pin) {
+      matches.push({ index: i, driver: drivers[i], displayName: getDriverDisplayName(drivers, i) });
+    }
+  }
+  return matches;
+}
+
+window.onLoginPinInput = function() {
+  var pin = (document.getElementById("loginPin").value || "").trim();
+  var wrap = document.getElementById("driverSelectWrap");
+  var sel = document.getElementById("loginDriverSelect");
+  var msgEl = document.getElementById("loginMsg");
+  if (msgEl) msgEl.textContent = "";
+
+  if (!pin || pin === "2468") {
+    wrap.style.display = "none";
+    return;
+  }
+
+  var matches = getMatchingDriversForPin(pin);
+  if (matches.length > 1) {
+    sel.innerHTML = matches.map(function(m) {
+      var plateTxt = m.driver.plate ? " (" + m.driver.plate + ")" : "";
+      return '<option value="' + m.index + '">#' + (m.index + 1) + ' — ' + esc(m.displayName + plateTxt) + '</option>';
+    }).join("");
+    wrap.style.display = "block";
+  } else {
+    wrap.style.display = "none";
+  }
+};
+
+window.jatLogin = function() {
+  var pinInput = document.getElementById("loginPin");
+  var msgEl = document.getElementById("loginMsg");
+  var pin = pinInput ? pinInput.value.trim() : "";
+
+  if (!pin) {
+    if (msgEl) msgEl.textContent = "Search";
+    return;
+  }
+
+  if (pin === "2468") {
+    window.currentUser = { role: "admin", name: "Jemal Ali" };
+    window.openJatApp();
+    return;
+  }
+
+  var matches = getMatchingDriversForPin(pin);
+  if (matches.length === 1) {
+    var m = matches[0];
+    window.currentUser = {
+      role: "driver",
+      driverIndex: m.index,
+      name: m.displayName,
+      username: m.driver.username,
+      plate: m.driver.plate || ""
+    };
+    window.openJatApp();
+    return;
+  }
+
+  if (matches.length > 1) {
+    var wrap = document.getElementById("driverSelectWrap");
+    var sel = document.getElementById("loginDriverSelect");
+    if (wrap.style.display === "none") {
+      window.onLoginPinInput();
+      if (msgEl) msgEl.textContent = "Search";
+      return;
+    }
+    var chosenIdx = Number(sel.value) || 0;
+    var chosen = matches.find(function(x) { return x.index === chosenIdx; }) || matches[0];
+    window.currentUser = {
+      role: "driver",
+      driverIndex: chosen.index,
+      name: chosen.displayName,
+      username: chosen.driver.username,
+      plate: chosen.driver.plate || ""
+    };
+    window.openJatApp();
+    return;
+  }
+
+  if (msgEl) msgEl.textContent = "Search";
+};
+
+window.jatLogout = function() {
+  window.currentUser = null;
+  isInsideDriverWorkspace = false;
+  document.getElementById("app").style.display = "none";
+  document.getElementById("loginScreen").style.display = "grid";
+  document.getElementById("loginPin").value = "";
+  document.getElementById("driverSelectWrap").style.display = "none";
+  document.getElementById("loginMsg").textContent = "";
+};
+
+window.openJatApp = function() {
+  document.getElementById("loginMsg").textContent = "";
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("welcomeName").textContent = window.currentUser.name;
+  if (window.currentUser.role === "driver" && document.getElementById("dPlate")) {
+    var vehicles = loadVehicles();
+    var matchedVehicle = vehicles.find(function(v) { return v && v.plate === window.currentUser.plate; });
+    document.getElementById("dPlate").value = (matchedVehicle && matchedVehicle.plate) || window.currentUser.plate || "";
+  }
+  buildNav();
+  refresh();
+  showRolePage();
+};
+
+function getLocalToday() {
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function money(n) { return (Number(n) || 0).toLocaleString("en-US"); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function loadDrivers() {
+  try { var r = JSON.parse(window.localStorage.getItem("jat_drivers") || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; }
+}
+function loadVehicles() {
+  try { var r = JSON.parse(window.localStorage.getItem("jat_vehicles") || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; }
+}
+function loadTrips() {
+  try { var r = JSON.parse(window.localStorage.getItem("jat_trips") || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; }
+}
+function loadDriverExtras() {
+  try { var r = JSON.parse(window.localStorage.getItem("jat_driver_extras") || "{}"); return r && typeof r === "object" ? r : {}; } catch (e) { return {}; }
+}
+function saveDrivers(arr) {
+  try { window.localStorage.setItem("jat_drivers", JSON.stringify(arr)); } catch (e) {}
+}
+function saveVehicles(arr) {
+  try { window.localStorage.setItem("jat_vehicles", JSON.stringify(arr)); } catch (e) {}
+}
+function saveTrips(arr) {
+  try { window.localStorage.setItem("jat_trips", JSON.stringify(arr)); } catch (e) {}
+}
+function saveDriverExtras(obj) {
+  try { window.localStorage.setItem("jat_driver_extras", JSON.stringify(obj)); } catch (e) {}
+}
+
+document.getElementById("loginPin").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") { e.preventDefault(); window.jatLogin(); }
+});
+
+function buildNav() {
+  var sidebar = document.getElementById("sidebar");
+  var u = window.currentUser || { role: "admin" };
+  sidebar.innerHTML = u.role === "admin"
+    ? '<button type="button" class="navbtn newtrip-tab active" onclick="showView(\'newTripDrivers\',this)"><span>🚚</span> 33 Drivers</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'dashboard\',this)"><span>📊</span> Dashboard</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'drivers\',this)"><span>👥</span> Drivers Setup</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'vehicles\',this)"><span>🚘</span> Vehicles</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'trips\',this)"><span>🛣️</span> All Trips</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'history\',this)"><span>📋</span> History</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'income\',this)"><span>💰</span> Income Report</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'expense\',this)"><span>💵</span> Expense Report</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'balance\',this)"><span>⚖️</span> Balance Report</button>' +
+      '<button type="button" class="navbtn" onclick="showView(\'settings\',this)"><span>⚙️</span> Settings / Export</button>'
+    : '<button type="button" class="navbtn active" onclick="showView(\'driverHome\',this)"><span>🚛</span> My Trips</button>';
+}
+
+function showView(id, btn) {
+  document.querySelectorAll(".view").forEach(function(v) { v.classList.remove("active"); });
+  var target = document.getElementById(id);
+  if (target) target.classList.add("active");
+  if (btn) {
+    document.querySelectorAll(".navbtn").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+  }
+}
+
+function showRolePage() {
+  var u = window.currentUser || { role: "admin" };
+  if (u.role === "driver") {
+    showView("driverHome", document.querySelector("#sidebar .navbtn"));
+  } else {
+    isInsideDriverWorkspace = false;
+    toggleDriverDirectoryOrWorkspace();
+    showView("newTripDrivers", document.querySelector("#sidebar .navbtn"));
+  }
+}
+
+function toggleDriverDirectoryOrWorkspace() {
+  var dirEl = document.getElementById("driversDirectoryView");
+  var wsEl = document.getElementById("driverWorkspaceView");
+  if (!dirEl || !wsEl) return;
+  if (isInsideDriverWorkspace) {
+    dirEl.style.display = "none";
+    wsEl.style.display = "block";
+    syncDriverWorkspace();
+  } else {
+    dirEl.style.display = "block";
+    wsEl.style.display = "none";
+    renderDriverCards();
+  }
+}
+
+function enterDriverWorkspace(idx) {
+  activeDriverIndex = Math.max(0, Math.min(DRIVER_COUNT - 1, Number(idx) || 0));
+  isInsideDriverWorkspace = true;
+  clearWorkspaceForm();
+  toggleDriverDirectoryOrWorkspace();
+}
+
+function backTo33Drivers() {
+  isInsideDriverWorkspace = false;
+  toggleDriverDirectoryOrWorkspace();
+}
+
+function switchWorkspaceDriver(val) {
+  activeDriverIndex = Math.max(0, Math.min(DRIVER_COUNT - 1, Number(val) || 0));
+  clearWorkspaceForm();
+  syncDriverWorkspace();
+}
+
+function openDriverUploadComposer() {
+  var composer = document.getElementById("driverUploadComposer");
+  if (!composer) return;
+  composer.style.display = "block";
+  var fdcInput = document.getElementById("wsFdc");
+  if (fdcInput) fdcInput.focus();
+}
+
+function computeByOp(a, b, op) {
+  if (op === "add") return a + b;
+  if (op === "sub") return a - b;
+  if (op === "div") return b !== 0 ? a / b : 0;
+  return a * b;
+}
+
+function opSymbol(op) {
+  if (op === "add") return "+";
+  if (op === "sub") return "−";
+  if (op === "div") return "÷";
+  return "×";
+}
+
+function toggleWsAuto() {
+  document.getElementById("wsAmountInput").readOnly = document.getElementById("wsAutoAmount").checked;
+  document.getElementById("wsBalanceInput").readOnly = document.getElementById("wsAutoBalance").checked;
+  wsCalc();
+}
+
+function toggleDriverAuto() {
+  document.getElementById("dAmountInput").readOnly = document.getElementById("dAutoAmount").checked;
+  document.getElementById("dBalanceInput").readOnly = document.getElementById("dAutoBalance").checked;
+  driverCalc();
+}
+
+function wsCalc() {
+  var qty = Number(document.getElementById("wsQty").value) || 0;
+  var tariff = Number(document.getElementById("wsTariff").value) || 0;
+  var op = document.getElementById("wsCalcOp").value || "mul";
+  var expense = Number(document.getElementById("wsExpense").value) || 0;
+  var amtEl = document.getElementById("wsAmountInput");
+  var balEl = document.getElementById("wsBalanceInput");
+  if (document.getElementById("wsAutoAmount").checked) {
+    amtEl.value = +computeByOp(qty, tariff, op).toFixed(2);
+  }
+  var amount = Number(amtEl.value) || 0;
+  if (document.getElementById("wsAutoBalance").checked) {
+    balEl.value = +(amount - expense).toFixed(2);
+  }
+}
+
+function driverCalc() {
+  var qty = Number(document.getElementById("dQty").value) || 0;
+  var tariff = Number(document.getElementById("dTariff").value) || 0;
+  var op = document.getElementById("dCalcOp").value || "mul";
+  var expense = Number(document.getElementById("dExpense").value) || 0;
+  var amtEl = document.getElementById("dAmountInput");
+  var balEl = document.getElementById("dBalanceInput");
+  if (document.getElementById("dAutoAmount").checked) {
+    amtEl.value = +computeByOp(qty, tariff, op).toFixed(2);
+  }
+  var amount = Number(amtEl.value) || 0;
+  if (document.getElementById("dAutoBalance").checked) {
+    balEl.value = +(amount - expense).toFixed(2);
+  }
+}
+
+function populateDriverSelectAndPlates() {
+  var drivers = ensureDrivers(loadDrivers());
+  var select = document.getElementById("wsDriverSelect");
+  if (select) {
+    select.innerHTML = "";
+    for (var i = 0; i < drivers.length; i++) {
+      var opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = "#" + (i + 1) + " — " + getDriverDisplayName(drivers, i);
+      select.appendChild(opt);
+    }
+    select.value = String(activeDriverIndex);
+  }
+
+  var datalist = document.getElementById("vehiclePlateList");
+  var vehicles = loadVehicles();
+  var plates = new Set();
+  vehicles.forEach(function(v) { if (v && v.plate) plates.add(String(v.plate).trim()); });
+  drivers.forEach(function(d) { if (d && d.plate) plates.add(String(d.plate).trim()); });
+  datalist.innerHTML = "";
+  plates.forEach(function(p) {
+    var o = document.createElement("option");
+    o.value = p;
+    datalist.appendChild(o);
+  });
+}
+
+function clearWorkspaceForm() {
+  var drivers = ensureDrivers(loadDrivers());
+  var d = drivers[activeDriverIndex] || {};
+  document.getElementById("wsEditFdcId").value = "";
+  document.getElementById("wsDriverSelect").value = String(activeDriverIndex);
+  document.getElementById("wsPlate").value = d.plate || "";
+  document.getElementById("wsFdc").value = "";
+  document.getElementById("wsFrNo").value = "";
+  document.getElementById("wsFrom").value = "A/A";
+  document.getElementById("wsTo").value = "";
+  document.getElementById("wsCustomer").value = "Jemal Ali";
+  document.getElementById("wsItem").value = "";
+  document.getElementById("wsDate").value = getLocalToday();
+  document.getElementById("wsQty").value = "0";
+  document.getElementById("wsTariff").value = "0";
+  document.getElementById("wsCalcOp").value = "mul";
+  document.getElementById("wsAutoAmount").checked = true;
+  document.getElementById("wsAmountInput").readOnly = true;
+  document.getElementById("wsPayment").value = "Cash";
+  document.getElementById("wsExpense").value = "0";
+  document.getElementById("wsAutoBalance").checked = true;
+  document.getElementById("wsBalanceInput").readOnly = true;
+  document.getElementById("wsRemark").value = "";
+  document.getElementById("wsContractNote").value = "";
+  wsCalc();
+}
+
+function clearDriverTrip() {
+  var u = window.currentUser || {};
+  document.getElementById("dPlate").value = u.plate || "";
+  document.getElementById("dFrom").value = "A/A";
+  document.getElementById("dTo").value = "";
+  document.getElementById("dCustomer").value = "Jemal Ali";
+  document.getElementById("dFrNo").value = "";
+  document.getElementById("dFdc").value = "";
+  document.getElementById("dItem").value = "";
+  document.getElementById("dDate").value = getLocalToday();
+  document.getElementById("dQty").value = "0";
+  document.getElementById("dTariff").value = "0";
+  document.getElementById("dCalcOp").value = "mul";
+  document.getElementById("dAutoAmount").checked = true;
+  document.getElementById("dAmountInput").readOnly = true;
+  document.getElementById("dPayment").value = "Cash";
+  document.getElementById("dExpense").value = "0";
+  document.getElementById("dAutoBalance").checked = true;
+  document.getElementById("dBalanceInput").readOnly = true;
+  document.getElementById("dRemark").value = "";
+  driverCalc();
+}
+
+function syncDriverWorkspace() {
+  var drivers = ensureDrivers(loadDrivers());
+  var d = drivers[activeDriverIndex] || {};
+  var dispName = getDriverDisplayName(drivers, activeDriverIndex);
+  var key = getDriverKey(activeDriverIndex);
+  var extrasMap = loadDriverExtras();
+  var ex = extrasMap[key] || {};
+  var wheels = ex.wheels || "";
+  var repName = ex.repName || "";
+
+  var plateDisplay = document.getElementById("wsPlate").value.trim() || d.plate || "No Plate";
+  document.getElementById("wsHeaderTitle").textContent =
+    "Driver #" + (activeDriverIndex + 1) + " — " + dispName;
+  document.getElementById("wsHeaderSub").textContent =
+    "Plate: " + plateDisplay +
+    (wheels ? " · Wheels: " + wheels : "") +
+    (repName ? " · Representative: " + repName : "");
+
+  document.getElementById("dMetaWheels").value = ex.wheels || "";
+  document.getElementById("dMetaWheelStatus").value = ex.wheelStatus || "";
+  document.getElementById("dMetaRepName").value = ex.repName || "";
+  document.getElementById("dMetaRepPhone").value = ex.repPhone || "";
+
+  renderDriverPdfList(ex.pdfs || []);
+  renderWorkspaceFdcAndContracts();
+}
+
+function saveDriverMeta() {
+  var extrasMap = loadDriverExtras();
+  var key = getDriverKey(activeDriverIndex);
+  var current = extrasMap[key] || {};
+  extrasMap[key] = {
+    wheels: document.getElementById("dMetaWheels").value.trim(),
+    wheelStatus: document.getElementById("dMetaWheelStatus").value.trim(),
+    repName: document.getElementById("dMetaRepName").value.trim(),
+    repPhone: document.getElementById("dMetaRepPhone").value.trim(),
+    pdfs: Array.isArray(current.pdfs) ? current.pdfs : [],
+    contracts: Array.isArray(current.contracts) ? current.contracts : []
+  };
+  saveDriverExtras(extrasMap);
+  syncDriverWorkspace();
+  alert("Saved Wheels & Representative for Driver #" + (activeDriverIndex + 1) + ".");
+}
+
+function handleDriverPdfUpload(e) {
+  var files = Array.from((e && e.target && e.target.files) || []);
+  if (!files.length) return;
+  var extrasMap = loadDriverExtras();
+  var key = getDriverKey(activeDriverIndex);
+  var current = extrasMap[key] || {};
+  var pdfs = Array.isArray(current.pdfs) ? current.pdfs.slice() : [];
+
+  var remaining = files.length;
+  files.forEach(function(file) {
+    var reader = new FileReader();
+    reader.onload = function() {
+      pdfs.push({
+        id: "pdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name: file.name,
+        size: file.size || 0,
+        dataUrl: reader.result
+      });
+      remaining--;
+      if (remaining === 0) {
+        current.pdfs = pdfs;
+        extrasMap[key] = current;
+        saveDriverExtras(extrasMap);
+        renderDriverPdfList(pdfs);
+        e.target.value = "";
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removeDriverPdf(pdfId) {
+  var extrasMap = loadDriverExtras();
+  var key = getDriverKey(activeDriverIndex);
+  var current = extrasMap[key] || {};
+  current.pdfs = (current.pdfs || []).filter(function(p) { return p.id !== pdfId; });
+  extrasMap[key] = current;
+  saveDriverExtras(extrasMap);
+  renderDriverPdfList(current.pdfs);
+}
+
+function renderDriverPdfList(pdfs) {
+  var box = document.getElementById("driverPdfList");
+  if (!pdfs || !pdfs.length) {
+    box.innerHTML = '<div class="empty-note">No PDF uploaded inside this driver yet.</div>';
+    return;
+  }
+  box.innerHTML = pdfs.map(function(p) {
+    var kb = Math.max(1, Math.round((Number(p.size) || 0) / 1024));
+    return '<div class="pdf-item">' +
+      '<span>📎 <b>' + esc(p.name) + '</b> (' + kb + ' KB)</span>' +
+      '<div style="display:flex;gap:8px;align-items:center">' +
+        '<a class="pdf-link" href="' + esc(p.dataUrl) + '" download="' + esc(p.name) + '">⬇ Download</a>' +
+        '<button type="button" class="smallbtn del" onclick="removeDriverPdf(\'' + esc(p.id) + '\')">✕</button>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+document.getElementById("driverInsideForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  wsCalc();
+  var drivers = ensureDrivers(loadDrivers());
+  var idx = Number(document.getElementById("wsDriverSelect").value);
+  if (!Number.isFinite(idx)) idx = activeDriverIndex;
+  activeDriverIndex = idx;
+
+  var driverName = getDriverDisplayName(drivers, idx);
+  var fdcNo = document.getElementById("wsFdc").value.trim();
+  var contractText = document.getElementById("wsContractNote").value.trim();
+  var editId = document.getElementById("wsEditFdcId").value;
+
+  var trips = loadTrips();
+  var record = {
+    id: editId || ("trip_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+    driverIndex: idx,
+    driver: driverName,
+    plate: document.getElementById("wsPlate").value.trim(),
+    from: document.getElementById("wsFrom").value.trim(),
+    to: document.getElementById("wsTo").value.trim(),
+    customer: document.getElementById("wsCustomer").value.trim(),
+    frNo: document.getElementById("wsFrNo").value.trim(),
+    fdc: fdcNo,
+    item: document.getElementById("wsItem").value.trim(),
+    date: document.getElementById("wsDate").value,
+    qty: Number(document.getElementById("wsQty").value) || 0,
+    tariff: Number(document.getElementById("wsTariff").value) || 0,
+    calcOp: document.getElementById("wsCalcOp").value || "mul",
+    amount: Number(document.getElementById("wsAmountInput").value) || 0,
+    payment: document.getElementById("wsPayment").value,
+    expense: Number(document.getElementById("wsExpense").value) || 0,
+    balance: Number(document.getElementById("wsBalanceInput").value) || 0,
+    remark: document.getElementById("wsRemark").value.trim()
+  };
+
+  if (editId) {
+    trips = trips.map(function(t) { return t.id === editId ? record : t; });
+  } else {
+    trips.unshift(record);
+  }
+  saveTrips(trips);
+
+  if (contractText) {
+    var extrasMap = loadDriverExtras();
+    var key = getDriverKey(idx);
+    var current = extrasMap[key] || {};
+    var contracts = Array.isArray(current.contracts) ? current.contracts.slice() : [];
+    contracts.unshift({
+      id: "ctr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      fdc: fdcNo,
+      date: document.getElementById("wsDate").value || getLocalToday(),
+      text: contractText
+    });
+    current.contracts = contracts;
+    extrasMap[key] = current;
+    saveDriverExtras(extrasMap);
+  }
+
+  clearWorkspaceForm();
+  refresh();
+});
+
+function editWorkspaceFdc(id) {
+  var trips = loadTrips();
+  var t = trips.find(function(x) { return x.id === id; });
+  if (!t) return;
+  activeDriverIndex = Number.isFinite(Number(t.driverIndex)) ? Number(t.driverIndex) : 0;
+  isInsideDriverWorkspace = true;
+  toggleDriverDirectoryOrWorkspace();
+  openDriverUploadComposer();
+
+  document.getElementById("wsEditFdcId").value = t.id;
+  document.getElementById("wsDriverSelect").value = String(activeDriverIndex);
+  document.getElementById("wsPlate").value = t.plate || "";
+  document.getElementById("wsFdc").value = t.fdc || "";
+  document.getElementById("wsFrNo").value = t.frNo || "";
+  document.getElementById("wsFrom").value = t.from || "A/A";
+  document.getElementById("wsTo").value = t.to || "";
+  document.getElementById("wsCustomer").value = t.customer || "Jemal Ali";
+  document.getElementById("wsItem").value = t.item || "";
+  document.getElementById("wsDate").value = t.date || getLocalToday();
+  document.getElementById("wsQty").value = t.qty || 0;
+  document.getElementById("wsTariff").value = t.tariff || 0;
+  document.getElementById("wsCalcOp").value = t.calcOp || "mul";
+  document.getElementById("wsAutoAmount").checked = false;
+  document.getElementById("wsAmountInput").readOnly = false;
+  document.getElementById("wsAmountInput").value = t.amount || 0;
+  document.getElementById("wsPayment").value = t.payment || "Cash";
+  document.getElementById("wsExpense").value = t.expense || 0;
+  document.getElementById("wsAutoBalance").checked = false;
+  document.getElementById("wsBalanceInput").readOnly = false;
+  document.getElementById("wsBalanceInput").value = t.balance || 0;
+  document.getElementById("wsRemark").value = t.remark || "";
+  document.getElementById("driverUploadComposer").scrollIntoView({ behavior: "smooth" });
+}
+
+function deleteWorkspaceFdc(id) {
+  if (!confirm("Delete this FDC record?")) return;
+  saveTrips(loadTrips().filter(function(t) { return t.id !== id; }));
+  refresh();
+}
+
+function deleteWorkspaceContract(ctrId) {
+  var extrasMap = loadDriverExtras();
+  var key = getDriverKey(activeDriverIndex);
+  var current = extrasMap[key] || {};
+  current.contracts = (current.contracts || []).filter(function(c) { return c.id !== ctrId; });
+  extrasMap[key] = current;
+  saveDriverExtras(extrasMap);
+  renderWorkspaceFdcAndContracts();
+}
+
+function renderWorkspaceFdcAndContracts() {
+  var drivers = ensureDrivers(loadDrivers());
+  var dispName = getDriverDisplayName(drivers, activeDriverIndex).toLowerCase();
+  var trips = loadTrips().filter(function(t) {
+    return Number(t.driverIndex) === activeDriverIndex || String(t.driver || "").trim().toLowerCase() === dispName;
+  });
+
+  var fdcBox = document.getElementById("wsFdcList");
+  if (!trips.length) {
+    fdcBox.innerHTML = '<div class="empty-note">No FDC uploaded yet. Click "+" above to add one.</div>';
+  } else {
+    fdcBox.innerHTML = trips.map(function(t) {
+      var sym = opSymbol(t.calcOp || "mul");
+      return '<div class="entry-card">' +
+        '<div class="entry-head">' +
+          '<span>🧾 FDC: ' + esc(t.fdc || "—") + '</span>' +
+          '<div>' +
+            '<button type="button" class="smallbtn edit" onclick="editWorkspaceFdc(\'' + esc(t.id) + '\')">✏️</button>' +
+            '<button type="button" class="smallbtn del" onclick="deleteWorkspaceFdc(\'' + esc(t.id) + '\')">🗑</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="entry-meta">' +
+          '<b>Route:</b> ' + esc(t.from) + ' → ' + esc(t.to) + ' · <b>Item:</b> ' + esc(t.item) + '<br>' +
+          '<b>Calc:</b> ' + money(t.qty) + ' ' + sym + ' ' + money(t.tariff) + ' = <b>' + money(t.amount) + ' ETB</b> · <b>Bal:</b> ' + money(t.balance) + ' ETB' +
+          (t.remark ? '<br><b>Remark:</b> ' + esc(t.remark) : '') +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  var extrasMap = loadDriverExtras();
+  var ex = extrasMap[getDriverKey(activeDriverIndex)] || {};
+  var contracts = Array.isArray(ex.contracts) ? ex.contracts : [];
+  var ctrBox = document.getElementById("wsContractsList");
+  if (!contracts.length) {
+    ctrBox.innerHTML = '<div class="empty-note">No contract notes saved inside this driver yet.</div>';
+  } else {
+    ctrBox.innerHTML = contracts.map(function(c) {
+      return '<div class="entry-card">' +
+        '<div class="entry-head">' +
+          '<span>📜 Contract' + (c.fdc ? ' (FDC ' + esc(c.fdc) + ')' : '') + ' · ' + esc(c.date) + '</span>' +
+          '<button type="button" class="smallbtn del" onclick="deleteWorkspaceContract(\'' + esc(c.id) + '\')">🗑</button>' +
+        '</div>' +
+        '<div class="entry-meta">' + esc(c.text) + '</div>' +
+      '</div>';
+    }).join("");
+  }
+}
+
+function renderDriverCards() {
+  var grid = document.getElementById("driversDirectoryGrid");
+  if (!grid) return;
+  var q = String((document.getElementById("driverDirectorySearch") || {}).value || "").trim().toLowerCase();
+  var drivers = ensureDrivers(loadDrivers());
+  var extrasMap = loadDriverExtras();
+  var trips = loadTrips();
+
+  var html = "";
+  for (var i = 0; i < drivers.length; i++) {
+    var numStr = String(i + 1);
+    var dispName = getDriverDisplayName(drivers, i);
+    var plate = drivers[i].plate || "No Plate";
+    var ex = extrasMap[getDriverKey(i)] || {};
+    var pdfCount = Array.isArray(ex.pdfs) ? ex.pdfs.length : 0;
+    var fdcCount = trips.filter(function(t) {
+      return Number(t.driverIndex) === i || String(t.driver || "").trim().toLowerCase() === dispName.toLowerCase();
+    }).length;
+
+    var haystack = ("#" + numStr + " driver " + numStr + " " + dispName + " " + plate + " " + (ex.repName || "")).toLowerCase();
+    if (q && haystack.indexOf(q) === -1) continue;
+
+    html += '<div class="driver-tile" onclick="enterDriverWorkspace(' + i + ')">' +
+      '<div class="driver-tile-top">' +
+        '<span class="driver-num">#' + numStr + '</span>' +
+        '<span class="driver-plate-pill">' + esc(plate) + '</span>' +
+      '</div>' +
+      '<div class="driver-tile-name">' + esc(dispName) + '</div>' +
+      '<div class="driver-tile-meta">' +
+        '<span>🧾 ' + fdcCount + ' FDC</span>' +
+        '<span>🔑 PIN: ' + esc(drivers[i].pin) + '</span>' +
+        (ex.wheels ? '<span>🛞 ' + esc(ex.wheels) + '</span>' : '') +
+        (ex.repName ? '<span>👤 ' + esc(ex.repName) + '</span>' : '') +
+        (pdfCount ? '<span>📄 ' + pdfCount + ' PDF</span>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  grid.innerHTML = html || '<div class="empty-note" style="grid-column:1/-1">No matching driver in 1–33.</div>';
+}
+
+document.getElementById("driverTripForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  driverCalc();
+  var u = window.currentUser || { name: "Driver" };
+  var drivers = ensureDrivers(loadDrivers());
+  var matchedIdx = Number.isFinite(Number(u.driverIndex)) ? Number(u.driverIndex) : drivers.findIndex(function(d) {
+    return (d.name && d.name.toLowerCase() === String(u.name || "").toLowerCase()) ||
+           (d.username && d.username.toLowerCase() === String(u.username || "").toLowerCase());
+  });
+  var trips = loadTrips();
+  trips.unshift({
+    id: "trip_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    driverIndex: matchedIdx >= 0 ? matchedIdx : 0,
+    driver: u.name,
+    plate: document.getElementById("dPlate").value.trim(),
+    from: document.getElementById("dFrom").value.trim(),
+    to: document.getElementById("dTo").value.trim(),
+    customer: document.getElementById("dCustomer").value.trim(),
+    frNo: document.getElementById("dFrNo").value.trim(),
+    fdc: document.getElementById("dFdc").value.trim(),
+    item: document.getElementById("dItem").value.trim(),
+    date: document.getElementById("dDate").value,
+    qty: Number(document.getElementById("dQty").value) || 0,
+    tariff: Number(document.getElementById("dTariff").value) || 0,
+    calcOp: document.getElementById("dCalcOp").value || "mul",
+    amount: Number(document.getElementById("dAmountInput").value) || 0,
+    payment: document.getElementById("dPayment").value,
+    expense: Number(document.getElementById("dExpense").value) || 0,
+    balance: Number(document.getElementById("dBalanceInput").value) || 0,
+    remark: document.getElementById("dRemark").value.trim()
+  });
+  saveTrips(trips);
+  clearDriverTrip();
+  refresh();
+});
+
+function saveDriverRow(idx) {
+  var drivers = ensureDrivers(loadDrivers());
+  var nameVal = document.getElementById("drvName_" + idx).value.trim();
+  var userVal = document.getElementById("drvUser_" + idx).value.trim() || ("driver" + String(idx + 1).padStart(2, "0"));
+  var plateVal = document.getElementById("drvPlate_" + idx).value.trim();
+  var pinVal = document.getElementById("drvPin_" + idx).value.trim() || getDefaultDriverPin(idx);
+  if (pinVal === "1122") pinVal = getDefaultDriverPin(idx);
+  drivers[idx] = { name: nameVal, username: userVal, plate: plateVal, pin: pinVal };
+  saveDrivers(drivers);
+  refresh();
+  alert("Saved Driver #" + (idx + 1) + " details (PIN: " + pinVal + ").");
+}
+
+function addVehicleRow() {
+  var vehicles = loadVehicles();
+  vehicles.push({ plate: "", type: "", capacity: "", status: "Active" });
+  saveVehicles(vehicles);
+  renderVehiclesTable();
+}
+
+function saveVehicleRow(idx) {
+  var vehicles = loadVehicles();
+  vehicles[idx] = {
+    plate: document.getElementById("vehPlate_" + idx).value.trim(),
+    type: document.getElementById("vehType_" + idx).value.trim(),
+    capacity: document.getElementById("vehCap_" + idx).value.trim(),
+    status: document.getElementById("vehStatus_" + idx).value
+  };
+  saveVehicles(vehicles);
+  populateDriverSelectAndPlates();
+  renderVehiclesTable();
+  alert("Saved vehicle #" + (idx + 1) + ".");
+}
+
+function deleteVehicleRow(idx) {
+  var vehicles = loadVehicles();
+  vehicles.splice(idx, 1);
+  saveVehicles(vehicles);
+  populateDriverSelectAndPlates();
+  renderVehiclesTable();
+}
+
+function renderDriversTable() {
+  var tbody = document.getElementById("driverRows");
+  if (!tbody) return;
+  var drivers = ensureDrivers(loadDrivers());
+  tbody.innerHTML = drivers.map(function(d, i) {
+    return '<tr>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td><input id="drvName_' + i + '" value="' + esc(d.name) + '" placeholder="Driver Name" style="width:180px;padding:6px"></td>' +
+      '<td><input id="drvUser_' + i + '" value="' + esc(d.username) + '" placeholder="Username" style="width:130px;padding:6px"></td>' +
+      '<td><input id="drvPlate_' + i + '" value="' + esc(d.plate) + '" placeholder="Plate No" style="width:150px;padding:6px"></td>' +
+      '<td><input id="drvPin_' + i + '" value="' + esc(d.pin) + '" style="width:110px;padding:6px"></td>' +
+      '<td><button type="button" class="smallbtn openbtn" onclick="saveDriverRow(' + i + ')">💾 Save Details</button></td>' +
+    '</tr>';
+  }).join("");
+}
+
+function renderVehiclesTable() {
+  var tbody = document.getElementById("vehicleRows");
+  var countEl = document.getElementById("vehicleCount");
+  if (!tbody) return;
+  var vehicles = loadVehicles();
+  if (countEl) countEl.textContent = String(vehicles.length);
+
+  var rowsHtml = vehicles.map(function(v, i) {
+    return '<tr>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td><input id="vehPlate_' + i + '" value="' + esc(v.plate) + '" placeholder="e.g. 3-49939/17159" style="width:160px;padding:6px"></td>' +
+      '<td><input id="vehType_' + i + '" value="' + esc(v.type) + '" placeholder="e.g. Sinotruk / Tanker" style="width:180px;padding:6px"></td>' +
+      '<td><input id="vehCap_' + i + '" value="' + esc(v.capacity) + '" placeholder="e.g. 40,000 L" style="width:130px;padding:6px"></td>' +
+      '<td><select id="vehStatus_' + i + '" style="padding:6px">' +
+        '<option' + (v.status === "Active" ? " selected" : "") + '>Active</option>' +
+        '<option' + (v.status === "Maintenance" ? " selected" : "") + '>Maintenance</option>' +
+        '<option' + (v.status === "Inactive" ? " selected" : "") + '>Inactive</option>' +
+      '</select></td>' +
+      '<td>' +
+        '<button type="button" class="smallbtn openbtn" onclick="saveVehicleRow(' + i + ')">💾 Save Vehicle</button>' +
+        '<button type="button" class="smallbtn del" onclick="deleteVehicleRow(' + i + ')">🗑</button>' +
+      '</td>' +
+    '</tr>';
+  }).join("");
+
+  rowsHtml += '<tr><td colspan="6"><button type="button" class="btn clear" style="padding:7px 14px;font-size:14px" onclick="addVehicleRow()">+ Add Truck</button></td></tr>';
+  tbody.innerHTML = rowsHtml;
+}
+
+function tripRowHtml(t, idx) {
+  return '<tr>' +
+    '<td>' + (idx + 1) + '</td>' +
+    '<td>' + esc(t.plate) + '</td>' +
+    '<td>' + esc(t.driver) + '</td>' +
+    '<td>' + esc(t.from) + '</td>' +
+    '<td>' + esc(t.to) + '</td>' +
+    '<td>' + esc(t.customer) + '</td>' +
+    '<td>' + esc(t.frNo) + '</td>' +
+    '<td>' + esc(t.fdc) + '</td>' +
+    '<td>' + esc(t.item) + '</td>' +
+    '<td>' + esc(t.date) + '</td>' +
+    '<td>' + money(t.qty) + '</td>' +
+    '<td>' + money(t.tariff) + '</td>' +
+    '<td>' + money(t.amount) + '</td>' +
+    '<td>' + money(t.expense) + '</td>' +
+    '<td>' + money(t.balance) + '</td>' +
+    '<td>' + esc(t.remark) + '</td>' +
+  '</tr>';
+}
+
+function refresh() {
+  populateDriverSelectAndPlates();
+  toggleDriverDirectoryOrWorkspace();
+  renderDriversTable();
+  renderVehiclesTable();
+
+  var drivers = ensureDrivers(loadDrivers());
+  var trips = loadTrips();
+  var activeDriversCount = drivers.filter(function(d) { return String(d.name || "").trim() !== ""; }).length;
+
+  var totalIncome = 0;
+  var totalExpense = 0;
+  var totalBalance = 0;
+  trips.forEach(function(t) {
+    totalIncome += Number(t.amount) || 0;
+    totalExpense += Number(t.expense) || 0;
+    totalBalance += Number(t.balance) || 0;
+  });
+
+  document.getElementById("driverCount").textContent = String(activeDriversCount);
+  document.getElementById("tripCount").textContent = String(trips.length);
+  document.getElementById("incomeTotal").textContent = money(totalIncome) + " ETB";
+  document.getElementById("expenseTotal").textContent = money(totalExpense) + " ETB";
+  document.getElementById("balanceTotal").textContent = money(totalBalance) + " ETB";
+
+  var allRowsHtml = trips.length
+    ? trips.map(function(t, i) { return tripRowHtml(t, i); }).join("")
+    : '<tr><td colspan="16" class="empty-note">No trip records yet.</td></tr>';
+  document.getElementById("dashboardAllRows").innerHTML = allRowsHtml;
+  document.getElementById("tripsPageRows").innerHTML = allRowsHtml;
+  document.getElementById("historyRows").innerHTML = allRowsHtml;
+
+  document.getElementById("incomeReport").innerHTML =
+    "<p><b>Total Trips:</b> " + trips.length + "</p>" +
+    "<p><b>Total Payment (Income):</b> " + money(totalIncome) + " ETB</p>";
+  document.getElementById("expenseReport").innerHTML =
+    "<p><b>Total Trips:</b> " + trips.length + "</p>" +
+    "<p><b>Total Expense:</b> " + money(totalExpense) + " ETB</p>";
+  document.getElementById("balanceReport").innerHTML =
+    "<p><b>Total Payment:</b> " + money(totalIncome) + " ETB</p>" +
+    "<p><b>Total Expense:</b> " + money(totalExpense) + " ETB</p>" +
+    "<p><b>Net Balance:</b> " + money(totalBalance) + " ETB</p>";
+
+  var u = window.currentUser;
+  if (u && u.role === "driver") {
+    var myTrips = trips.filter(function(t) {
+      if (Number.isFinite(Number(u.driverIndex)) && Number.isFinite(Number(t.driverIndex))) {
+        return Number(t.driverIndex) === Number(u.driverIndex);
+      }
+      return String(t.driver || "").trim().toLowerCase() === String(u.name || "").trim().toLowerCase();
+    });
+    var myAmt = 0, myExp = 0, myBal = 0;
+    myTrips.forEach(function(t) {
+      myAmt += Number(t.amount) || 0;
+      myExp += Number(t.expense) || 0;
+      myBal += Number(t.balance) || 0;
+    });
+    document.getElementById("myTripCount").textContent = String(myTrips.length);
+    document.getElementById("myAmount").textContent = money(myAmt) + " ETB";
+    document.getElementById("myExpense").textContent = money(myExp) + " ETB";
+    document.getElementById("myBalance").textContent = money(myBal) + " ETB";
+
+    document.getElementById("driverTripsRows").innerHTML = myTrips.length
+      ? myTrips.map(function(t, i) {
+          return '<tr>' +
+            '<td>' + (i + 1) + '</td>' +
+            '<td>' + esc(t.plate) + '</td>' +
+            '<td>' + esc(t.from) + '</td>' +
+            '<td>' + esc(t.to) + '</td>' +
+            '<td>' + esc(t.customer) + '</td>' +
+            '<td>' + esc(t.frNo) + '</td>' +
+            '<td>' + esc(t.fdc) + '</td>' +
+            '<td>' + esc(t.item) + '</td>' +
+            '<td>' + esc(t.date) + '</td>' +
+            '<td>' + money(t.qty) + '</td>' +
+            '<td>' + money(t.tariff) + '</td>' +
+            '<td>' + money(t.amount) + '</td>' +
+            '<td>' + esc(t.payment) + '</td>' +
+            '<td>' + money(t.expense) + '</td>' +
+            '<td>' + money(t.balance) + '</td>' +
+            '<td>' + esc(t.remark) + '</td>' +
+          '</tr>';
+        }).join("")
+      : '<tr><td colspan="16" class="empty-note">No trips submitted yet.</td></tr>';
+  }
+}
+
+function exportCSV() {
+  var trips = loadTrips();
+  var headers = ["No","Track Plate No","Driver Name","Departure","Destination","Customer Name","Fr No","FDC NO","Item","Dispatched Date","Qty/L/PCS","Unit Price/Tariff","Total Payment","Payment","Expense","Balance","Remark"];
+  var lines = [headers.join(",")];
+  trips.forEach(function(t, i) {
+    var row = [
+      i + 1, t.plate, t.driver, t.from, t.to, t.customer, t.frNo, t.fdc, t.item,
+      t.date, t.qty, t.tariff, t.amount, t.payment, t.expense, t.balance, t.remark
+    ].map(function(val) {
+      return '"' + String(val == null ? "" : val).replace(/"/g, '""') + '"';
+    });
+    lines.push(row.join(","));
+  });
+  var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "jemal-ali-trips-" + getLocalToday() + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+saveDrivers(ensureDrivers(loadDrivers()));
+document.getElementById("wsDate").value = getLocalToday();
+document.getElementById("dDate").value = getLocalToday();
+populateDriverSelectAndPlates();
+renderDriverCards();
+</script>
+</body>
+</html>
